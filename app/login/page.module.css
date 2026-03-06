@@ -1,0 +1,105 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: var(--background-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 10;
+  background: rgba(var(--surface-color-rgb, 255, 255, 255), 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .loginCard {
+    background: rgba(30, 41, 59, 0.8);
+  }
+}
+
+.header {
+  text-align: center;
+  padding-bottom: 0;
+}
+
+.logo {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+  animation: float 6s ease-in-out infinite;
+}
+
+.title {
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.submitBtn {
+  margin-top: 0.5rem;
+  height: 44px;
+}
+
+.errorAlert {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  text-align: center;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Background decorations */
+.bgCircle1, .bgCircle2 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.bgCircle1 {
+  width: 400px;
+  height: 400px;
+  background-color: var(--primary-light);
+  top: -100px;
+  right: -100px;
+}
+
+.bgCircle2 {
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(135deg, transparent, rgba(139, 92, 246, 0.15));
+  bottom: -200px;
+  left: -200px;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}

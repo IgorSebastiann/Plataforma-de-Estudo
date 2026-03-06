@@ -1,0 +1,33 @@
+.layoutWrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--background-color);
+}
+
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: padding-left var(--transition-normal);
+  padding-left: 260px; /* Width of sidebar */
+}
+
+.pageContent {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 768px) {
+  .mainContent {
+    padding-left: 0;
+  }
+  
+  .pageContent {
+    padding: 1rem;
+  }
+}

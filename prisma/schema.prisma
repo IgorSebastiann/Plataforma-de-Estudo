@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String         @id @default(cuid())
+  name         String
+  email        String         @unique
+  passwordHash String
+  role         String         @default("USER")
+  progress     UserProgress[]
+  badges       UserBadge[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model Training {
+  id            String         @id @default(cuid())
+  title         String
+  shortDesc     String?
+  longDesc      String?
+  categoryId    String?
+  category      Category?      @relation(fields: [categoryId], references: [id])
+  level         String         @default("BASIC")
+  estimatedTime Int?           
+  videoUrl      String?
+  thumbnailUrl  String?
+  status        String         @default("DRAFT")
+  order         Int            @default(0)
+  badgeId       String?
+  badge         Badge?         @relation(fields: [badgeId], references: [id])
+  progress      UserProgress[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model UserProgress {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  trainingId  String
+  training    Training  @relation(fields: [trainingId], references: [id])
+  completed   Boolean   @default(false)
+  completedAt DateTime?
+
+  @@unique([userId, trainingId])
+}
+
+model Badge {
+  id          String      @id @default(cuid())
+  name        String      @unique
+  iconUrl     String?
+  description String?
+  trainings   Training[]
+  users       UserBadge[]
+}
+
+model UserBadge {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  badgeId    String
+  badge      Badge    @relation(fields: [badgeId], references: [id])
+  unlockedAt DateTime @default(now())
+
+  @@unique([userId, badgeId])
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  trainings Training[]
+}
